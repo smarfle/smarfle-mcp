@@ -1,5 +1,7 @@
 # Smarfle MCP server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/smarfle-smarfle-mcp-c7msec?v=010137a219f0561b3c8622f6fb09d0cc)](https://m8ven.ai/mcp/smarfle-smarfle-mcp-c7msec?s=readme)
+
 The official remote MCP server for [Smarfle](https://www.smarfle.com), field service software for home service businesses such as pest control, cleaning, HVAC, plumbing and lawn care companies.
 
 Connect Smarfle to Claude, ChatGPT or any assistant that supports remote MCP servers, then ask about your business in plain words: today's jobs, a customer's history, unpaid invoices. The assistant can also add a customer, update one, add a note or send a job request to your office.
