@@ -1,0 +1,25 @@
+{
+  "name": "smarfle",
+  "description": "Run a home service business from Cursor through the Smarfle MCP server: today's jobs, customers, open times and bookings, estimates, unpaid invoices and the customer Inbox.",
+  "version": "1.0.0",
+  "mcpServers": "../mcp.json",
+  "skills": "./skills/",
+  "author": {
+    "name": "Smarfle",
+    "url": "https://www.smarfle.com"
+  },
+  "homepage": "https://www.smarfle.com/features/ai-assistants",
+  "repository": "https://github.com/smarfle/smarfle-mcp",
+  "license": "MIT",
+  "keywords": [
+    "smarfle",
+    "mcp",
+    "crm",
+    "field-service",
+    "home-services",
+    "scheduling",
+    "invoices",
+    "small-business"
+  ],
+  "logo": "logo.svg"
+}

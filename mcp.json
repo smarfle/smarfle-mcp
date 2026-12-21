@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "smarfle": {
+      "url": "https://www.smarfle.com/api/mcp"
+    }
+  }
+}
