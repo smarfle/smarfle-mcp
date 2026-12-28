@@ -29,6 +29,14 @@ Example config for clients that read an `mcpServers` file:
 }
 ```
 
+**Docker**, for clients that start a local program (stdio):
+
+```
+docker run -i --rm -e SMARFLE_API_KEY smarfle/mcp
+```
+
+Set `SMARFLE_API_KEY` to an API key from Smarfle. The image and a full setup example are on [Docker Hub](https://hub.docker.com/r/smarfle/mcp).
+
 ## Tools
 
 | Tool | What it does |
