@@ -1,0 +1,53 @@
+# Builds the smarfle/mcp image, checks it, and (only when started by hand) publishes it to Docker Hub.
+name: Docker image
+on:
+  push:
+    paths: ["docker/**", ".github/workflows/docker.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, for example 1.0.0"
+        required: true
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - name: Check the bridge
+        working-directory: docker
+        run: node test.mjs
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: docker
+          load: true
+          tags: smarfle/mcp:test
+      - name: Check the image against the live server
+        run: |
+          set -eu
+          say() { echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'; }
+          if docker run -i --rm smarfle/mcp:test </dev/null 2>err.txt; then echo "started without a key"; exit 1; fi
+          grep -q SMARFLE_API_KEY err.txt
+          say | docker run -i --rm -e SMARFLE_API_KEY=not-a-key smarfle/mcp:test | tee out.txt
+          grep -q "did not accept the API key" out.txt
+          test "$(docker run --rm --entrypoint id smarfle/mcp:test -u)" != "0"
+      - uses: docker/login-action@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          username: smarfle
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Publish
+        if: github.event_name == 'workflow_dispatch'
+        uses: docker/build-push-action@v7
+        with:
+          context: docker
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            smarfle/mcp:latest
+            smarfle/mcp:${{ inputs.version }}
